@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 INCLUDE = ["README.md", "requirements.txt", "LLM_USAGE_LOG.md", "run_all.py", "make_submission.py",
-           "CENG463_TakeHome.md", "src", "notebooks", "report", "results", "data/splits"]
+           "CENG463_TakeHome.md", "AGENT_PROMPT.md", "src", "notebooks", "report", "results", "data/splits"]
 EXCLUDE_PARTS = {".venv", "__pycache__", ".ipynb_checkpoints", ".git"}
 EXCLUDE_SUFFIX = {".aux", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".synctex.gz", ".bbl", ".blg", ".pyc"}
 

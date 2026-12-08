@@ -1,10 +1,11 @@
 # LLM Usage Log (for the report's "LLM Usage Disclosure" section)
 
 **Tool:** Claude Code (Anthropic, model Claude Opus 5.5), used as a coding assistant in the Claude desktop app.
+**Other LLM tool used by the student:** Antigravity (PDF-to-Markdown conversion of the assignment, drafting `AGENT_PROMPT.md`, explaining results, guiding questions, translation/language editing of the interpretation notes; see task 17).
 **Scope (permitted by the exam):** coding, debugging and environment setup only.
 **Not done by the assistant:** scientific interpretation/discussion in the report. Every interpretation
 paragraph was left as a `\studenttodo{...}` placeholder. The analysis behind all 23 paragraphs is the student's own
-(Turkish notes); a separate LLM translated the notes into English and edited wording/LaTeX formatting (task 17),
+(Turkish notes); a separate LLM (Antigravity) translated the notes into English and edited wording/LaTeX formatting (task 17),
 and this assistant only pasted the finished paragraphs verbatim (task 14). No number was hand-typed: all tables are generated from `results/` by the code.
 
 ## Prompt given
@@ -33,7 +34,7 @@ experiments Q1a-Q5e, a LaTeX report with interpretation placeholders, a README, 
 | 15 | PDF build | No local LaTeX: downloaded the portable Tectonic 0.17.0 release (outside the repo) and compiled `report/main.pdf` (BibTeX included). Fixed overfull lines only (layout): `\emergencystretch`, `\footnotesize` for the two verbatim blocks, breakable `\nolinkurl` for long paths/names. Log checked for undefined references/citations and missing figures/tables (none). |
 | 15b | Table scaling (layout only) | On the student's instruction, `save_table` in `src/utils.py` and the 62 generated `report/tables/*.tex` now shrink only tables wider than the text (`\resizebox{\ifdim\width>\linewidth ...}`) instead of scaling narrow tables up to full width. No experiment re-run, no number or CSV changed; PDF recompiled. |
 | 16 | Submission archive | Built `CENG463_Midterm_<StudentID>.zip` with `make_submission.py` and checked its contents (`.venv`, `data/raw` excluded). |
-| 17 | Interpretation paragraphs (other LLM sessions) | The student wrote the analysis in Turkish notes (answers to guiding questions per sub-question). An LLM was used to translate these notes into English and to edit wording and LaTeX formatting of the interpretation paragraphs; a second LLM session explained results, prepared the guiding questions and checked the drafts for numerical consistency with the result files. The student checked every paragraph against the generated results. Disclosure in report §8 updated accordingly. |
+| 17 | Interpretation paragraphs (other LLM sessions) | The student wrote the analysis in Turkish notes (answers to guiding questions per sub-question). An LLM (Antigravity) was used to translate these notes into English and to edit wording and LaTeX formatting of the interpretation paragraphs; a second LLM session (Antigravity) explained results, prepared the guiding questions and checked the drafts for numerical consistency with the result files. The student checked every paragraph against the generated results. Disclosure in report §8 updated accordingly. |
 
 ## Design choices made in code (the student should review and justify them)
 - Categorical missing values (`"unknown"`) are kept as an explicit `"missing"` level instead of most-frequent imputation.
