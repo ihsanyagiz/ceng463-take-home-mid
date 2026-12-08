@@ -3,8 +3,9 @@
 **Tool:** Claude Code (Anthropic, model Claude Opus 5.5), used as a coding assistant in the Claude desktop app.
 **Scope (permitted by the exam):** coding, debugging and environment setup only.
 **Not done by the assistant:** scientific interpretation/discussion in the report. Every interpretation
-paragraph was left as a `\studenttodo{...}` placeholder; the student wrote all 23 paragraphs and the assistant
-only pasted them verbatim (task 14). No number was hand-typed: all tables are generated from `results/` by the code.
+paragraph was left as a `\studenttodo{...}` placeholder. The analysis behind all 23 paragraphs is the student's own
+(Turkish notes); a separate LLM translated the notes into English and edited wording/LaTeX formatting (task 17),
+and this assistant only pasted the finished paragraphs verbatim (task 14). No number was hand-typed: all tables are generated from `results/` by the code.
 
 ## Prompt given
 The student supplied `AGENT_PROMPT.md` (in the workspace) together with the assignment text
